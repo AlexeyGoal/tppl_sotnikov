@@ -1,0 +1,8 @@
+*.o
+/.vscode
+/average/average
+__pycache__
+.pytest_cache
+.coverage
+*.pas
+*.txt
