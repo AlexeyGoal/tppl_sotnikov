@@ -1,7 +1,7 @@
 
 from .errors import RuntimeErrorP
 from .ast_nodes import (
-    Program, Block, Assign, Empty, BinOp, UnOp, Num, Var,
+    Program, Block, Assign, Empty, BinOp, UnOp, Num, Var,Print
 )
 
 
@@ -51,6 +51,11 @@ class Interpreter:
         if isinstance(stmt, Block):
             self.exec_block(stmt, scope)
             return
+
+        if isinstance(stmt, Print):
+            value = self.eval_expr(stmt.expr,scope)
+            print(value)
+            return 
         raise AssertionError(f"неизвестный оператор: {stmt!r}")
 
     def eval_expr(self, node, scope):
@@ -86,6 +91,12 @@ class Interpreter:
                 if right == 0:
                     raise RuntimeErrorP(node.line, node.col, "division by zero")
                 return left / right
+
+            if op == "%":
+                if right == 0:
+                    raise RuntimeErrorP(node.line, node.col, "division by zero")
+                return left % right 
+
             raise AssertionError(f"неизвестная операция: {op}")
 
         raise AssertionError(f"неизвестный узел: {node!r}")

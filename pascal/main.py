@@ -7,8 +7,6 @@ from Src.parser import parse
 from Src.interpreter import interpret
 
 
-
-
 def main(argv):
     if len(argv) != 2:
         print("usage: python main.py path/to/program.pas", file=sys.stderr)

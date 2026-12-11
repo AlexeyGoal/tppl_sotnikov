@@ -2,6 +2,12 @@ class Node:
     pass
 
 
+class Print(Node):
+    def __init__(self,expr,line,col):
+        self.expr = expr 
+        self.line = line
+        self.col = col 
+
 class Program(Node):
     def __init__(self, body):
         self.body = body

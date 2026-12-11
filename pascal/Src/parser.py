@@ -3,7 +3,7 @@
 from .errors import SyntaxErrorP
 from .lexer import TokKind
 from .ast_nodes import (
-    Program, Block, Assign, Empty, BinOp, UnOp, Num, Var,
+    Program, Block, Assign, Empty, BinOp, UnOp, Num, Var, Print
 )
 
 
@@ -62,10 +62,20 @@ class Parser:
         tok = self.peek()
         if tok.kind == TokKind.BEGIN:
             return self.parse_complex_statement()
+
+        if tok.kind == TokKind.PRINT:
+            return self.parse_print()
+
         if tok.kind == TokKind.ID:
             return self.parse_assignment()
         # empty (пустой оператор)
         return Empty()
+
+
+    def parse_print(self):
+        tok = self.expect(TokKind.PRINT, "ожидался print")
+        expr = self.parse_expr()
+        return Print(expr, tok.line, tok.col)
 
     # assignment ::= variable ASSIGN expr
     def parse_assignment(self):
@@ -87,10 +97,16 @@ class Parser:
     # term ::= factor { ( '*' | '/' ) factor }
     def parse_term(self):
         node = self.parse_factor()
-        while self.peek().kind in (TokKind.MUL, TokKind.DIV):
+        while self.peek().kind in (TokKind.MUL, TokKind.DIV, TokKind.MOD):
             op_tok = self.advance()
             right = self.parse_factor()
-            op = '*' if op_tok.kind == TokKind.MUL else '/'
+            if op_tok.kind == TokKind.MOD:
+                op = "%"
+            if op_tok.kind == TokKind.MUL:
+                op = "*"
+            if op_tok.kind == TokKind.DIV:
+                op = "/"
+           
             node = BinOp(op, node, right, op_tok.line, op_tok.col)
         return node
 

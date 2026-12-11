@@ -13,6 +13,8 @@ class TokKind(Enum):
     PLUS = auto()
     MINUS = auto()
     MUL = auto()
+    MOD = auto()
+    PRINT = auto()
     DIV = auto()
     ASSIGN = auto()
     SEMI = auto()
@@ -29,6 +31,8 @@ single = {
     '*': TokKind.MUL,
     '\\': TokKind.DIV,
     '/': TokKind.DIV,
+    '%': TokKind.MOD,
+
     ';': TokKind.SEMI,
     '(': TokKind.LPAREN,
     ')': TokKind.RPAREN,
@@ -96,6 +100,8 @@ def tokenize(src):
                 tokens.append(Token(TokKind.BEGIN, text, start_line, start_col))
             elif upper == "END":
                 tokens.append(Token(TokKind.END, text, start_line, start_col))
+            elif upper == "PRINT":
+                tokens.append(Token(TokKind.PRINT, text, start_line, start_col))
             else:
                 tokens.append(Token(TokKind.ID, text, start_line, start_col))
             col += (j - i)
