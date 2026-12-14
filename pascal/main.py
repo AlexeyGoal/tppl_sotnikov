@@ -16,6 +16,12 @@ def main(argv):
     try:
         with open(path, "r", encoding="utf-8") as f:
             src = f.read()
+    except FileNotFoundError:
+        print(f"{path}: file not found", file=sys.stderr)
+        return 1
+    except IsADirectoryError:
+        print(f"{path}: is a directory", file=sys.stderr)
+        return 1
     except OSError as e:
         print(f"{path}: {e}", file=sys.stderr)
         return 1
